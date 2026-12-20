@@ -66,6 +66,12 @@ flowchart TD
 
 **Dataset URL:** https://archive.ics.uci.edu/dataset/502/online+retail+ii
 
+**Dataset Citation:** Chen, D. (2012). Online Retail II [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5CG6D
+
+**License:** [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/)
+
+The original dataset was converted into CSV format, processed, transformed, and aggregated for this data engineering and analytics project.
+
 ### Dataset Download and Reproduction
 
 The original Excel dataset and generated CSV file are excluded from GitHub to keep the repository lightweight.
