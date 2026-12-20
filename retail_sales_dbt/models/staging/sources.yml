@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: retail_raw
+    database: banking-data-pipeline-517923
+    schema: retail_raw
+    description: Raw retail sales data loaded using PySpark.
+
+    tables:
+      - name: raw_retail_sales
+        description: Raw online retail transaction records.

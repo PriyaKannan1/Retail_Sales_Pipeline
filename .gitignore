@@ -1,0 +1,28 @@
+# Python environment
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Generated files and logs
+logs/
+target/
+dbt_packages/
+*.log
+
+# Credentials and secrets
+.env
+.env.*
+!.env.example
+*credentials*.json
+*service-account*.json
+*service_account*.json
+profiles.yml
+*.pem
+*.key
+
+# IDE and system files
+.vscode/
+.DS_Store
+Thumbs.db
+/Data/

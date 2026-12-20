@@ -1,0 +1,67 @@
+version: 2
+
+models:
+  - name: fct_retail_sales
+    description: "Retail sales fact table with transaction classification."
+
+    columns:
+      - name: invoice_id
+        data_tests:
+          - not_null
+
+      - name: total_amount
+        data_tests:
+          - not_null
+
+      - name: transaction_type
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['SALE', 'RETURN', 'CANCELLED', 'INVALID']
+
+      - name: customer_status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['IDENTIFIED', 'UNKNOWN']
+
+  - name: agg_daily_sales
+    description: "Daily retail sales aggregation."
+
+    columns:
+      - name: sales_date
+        data_tests:
+          - not_null
+          - unique
+
+      - name: total_sales
+        data_tests:
+          - not_null
+
+  - name: agg_country_sales
+    description: "Country-level retail sales aggregation."
+
+    columns:
+      - name: country
+        data_tests:
+          - not_null
+          - unique
+
+      - name: total_sales
+        data_tests:
+          - not_null
+
+  - name: agg_product_sales
+    description: "Product-level retail sales aggregation."
+
+    columns:
+      - name: product_id
+        data_tests:
+          - not_null
+          - unique
+
+      - name: total_sales
+        data_tests:
+          - not_null
