@@ -39,40 +39,47 @@ The solution integrates Python, PySpark, Google Cloud Storage, Google Cloud Data
 
 ## 4. End-to-End Architecture
 
-Online Retail II Excel Dataset
-    |
-    v
-Python Data Extraction
-    |
-    v
-Raw CSV File
-    |
-    v
-Google Cloud Storage
-    |
-    v
-Dataproc Serverless / PySpark
-    |
-    v
-BigQuery Raw Data Layer
-    |
-    v
-dbt Staging Layer
-    |
-    v
-dbt Fact Table
-    |
-    v
-dbt Analytical Aggregations
-    |
-    v
-Power BI Executive Dashboard
-
-Data quality testing, reconciliation, and documentation support the transformation and reporting layers.
+```mermaid
+flowchart TD
+    A["Online Retail II Excel Dataset"] --> B["Python / Pandas Data Extraction"]
+    B --> C["Raw CSV File"]
+    C --> D["Google Cloud Storage"]
+    D --> E["Dataproc Serverless / PySpark"]
+    E --> F["BigQuery - Raw Data Layer"]
+    F --> G["dbt - Staging Layer"]
+    G --> H["dbt - Fact Table"]
+    H --> I["Daily Sales Aggregation"]
+    H --> J["Country Sales Aggregation"]
+    H --> K["Product Sales Aggregation"]
+    H --> L["Power BI - Executive Dashboard"]
+    G -.-> M["Automated Data Quality Tests"]
+    H -.-> M
+    I -.-> M
+    J -.-> M
+    K -.-> M
+    M --> N["Data Reconciliation and Validation"]
+```
 
 ## 5. Dataset
 
-Source: Online Retail II Dataset
+**Source:** Online Retail II Dataset — UCI Machine Learning Repository
+
+**Dataset URL:** https://archive.ics.uci.edu/dataset/502/online+retail+ii
+
+### Dataset Download and Reproduction
+
+The original Excel dataset and generated CSV file are excluded from GitHub to keep the repository lightweight.
+
+To reproduce the data extraction process:
+
+1. Download the Online Retail II dataset from the source URL above.
+2. Create a `Data` folder in the project root directory.
+3. Save the downloaded Excel file as `Data/online_retail_II.xlsx`.
+4. Install the required Python dependencies from `requirements.txt`.
+5. Run `python extract_data.py` to generate the raw CSV file.
+
+The generated CSV file is used as input for the subsequent cloud ingestion and data processing stages.
+
 
 Data includes:
 
